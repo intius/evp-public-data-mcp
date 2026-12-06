@@ -17,4 +17,4 @@ console.log(`tool count: ${names.length}`);
 console.log(names.join(','));
 console.log(`catalog call ok: ${!catalog.isError}`);
 await client.close();
-if (names.length !== 11 || catalog.isError) process.exit(1);
+if (names.length !== 31 || catalog.isError) process.exit(1);

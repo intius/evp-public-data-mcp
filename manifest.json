@@ -2,9 +2,9 @@
   "manifest_version": "0.3",
   "name": "evp-public-data-mcp",
   "display_name": "EVP Public Data",
-  "version": "0.1.1",
-  "description": "Curated public data extraction for marketplaces, government data, filings, trials, and research.",
-  "long_description": "EVP Public Data gives AI assistants focused tools for structured public data. Search WordPress plugins, Zapier apps, Atlassian Marketplace apps, VS Code extensions, Apple Podcasts charts, Steam games, Grants.gov opportunities, USAspending awards, ClinicalTrials.gov studies, and SEC EDGAR filings. Every tool returns clean JSON with source links and caps each call at 25 records to control cost.",
+  "version": "0.2.0",
+  "description": "30 public-data extraction tools for government grants, awards, SEC filings, company registries, marketplaces, jobs, and property.",
+  "long_description": "EVP Public Data gives AI assistants 30 focused tools for structured public data plus a discovery catalog: Grants.gov, USAspending, UK Find a Tender, ClinicalTrials.gov, SEC EDGAR, UK Companies House, French SIRENE, US NPI Registry, YC Companies, Shopify App Store, Substack, Product Hunt, WordPress Plugins, Zapier, Atlassian, VS Code, Apple Podcasts, Steam, Polymarket & Kalshi, Multi-ATS Tech Jobs, RemoteOK, HN Who is Hiring, Arbeitnow, OLX.pl, Otodom.pl, Subito.it, Willhaben.at, Blocket.se, OnTheMarket UK, and Property24 ZA. Every tool returns clean JSON with source links and caps each call at 25 records to control cost.",
   "author": {
     "name": "EVP Labs",
     "url": "https://intius.github.io/evp-labs-data-extractors/"
@@ -106,6 +106,86 @@
     {
       "name": "sec_edgar_filings",
       "description": "Collect SEC EDGAR company filings by ticker, form type, and start date."
+    },
+    {
+      "name": "yc_companies",
+      "description": "Search Y Combinator startups with batch, founder profiles, public emails, and hiring signals."
+    },
+    {
+      "name": "ats_jobs_aggregator",
+      "description": "Aggregate live tech jobs across Greenhouse, Ashby, and Lever ATS boards."
+    },
+    {
+      "name": "prediction_markets_intel",
+      "description": "Fetch live Polymarket and Kalshi probabilities, odds, volume, and liquidity."
+    },
+    {
+      "name": "shopify_app_store_leads",
+      "description": "Search Shopify App Store apps with developer names, support emails, and pricing."
+    },
+    {
+      "name": "substack_publications_leads",
+      "description": "Search Substack publications with authors, subscriber tiers, and custom domains."
+    },
+    {
+      "name": "companies_house_uk",
+      "description": "Search UK Companies House for company numbers, status, addresses, and SIC codes."
+    },
+    {
+      "name": "product_hunt_launches_leads",
+      "description": "Fetch recent Product Hunt launches with maker metadata and resolved domains."
+    },
+    {
+      "name": "olx_pl",
+      "description": "Search OLX.pl Poland classifieds for prices, locations, and attributes."
+    },
+    {
+      "name": "remoteok_jobs",
+      "description": "Search RemoteOK tech jobs with tags, salaries, and apply links."
+    },
+    {
+      "name": "uk_public_tenders",
+      "description": "Search UK public procurement tenders and contract awards via Find a Tender."
+    },
+    {
+      "name": "subito_it",
+      "description": "Search Subito.it Italy classifieds for EUR prices, regions, and attributes."
+    },
+    {
+      "name": "hn_whoishiring",
+      "description": "Search structured jobs from Hacker News Ask HN Who is Hiring threads."
+    },
+    {
+      "name": "otodom_pl",
+      "description": "Search Otodom.pl Poland property sale and rental listings."
+    },
+    {
+      "name": "willhaben_at",
+      "description": "Search Willhaben.at Austrian real estate, cars, and marketplace ads."
+    },
+    {
+      "name": "fr_entreprises",
+      "description": "Search French SIRENE company registry records, NAF codes, and directors."
+    },
+    {
+      "name": "npi_registry",
+      "description": "Search US CMS NPPES healthcare providers for NPIs, specialties, and licenses."
+    },
+    {
+      "name": "onthemarket_uk",
+      "description": "Search OnTheMarket UK residential property listings for sale and rent."
+    },
+    {
+      "name": "arbeitnow_jobs",
+      "description": "Search Arbeitnow EU and remote jobs with visa sponsorship flags."
+    },
+    {
+      "name": "blocket_se",
+      "description": "Search Blocket.se Swedish marketplace listings for cars, boats, and goods."
+    },
+    {
+      "name": "property24_za",
+      "description": "Search Property24 South Africa property sale and rental listings."
     }
   ],
   "icon": "icon.png"

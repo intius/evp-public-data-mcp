@@ -1,8 +1,16 @@
 {
   "name": "evp-public-data-mcp",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "MCP server exposing curated public data extractors for marketplaces, government data, grants, trials, filings, jobs, and leads",
   "type": "module",
+  "files": [
+    "server.js",
+    "README.md",
+    "LICENSE",
+    "PRIVACY.md",
+    "SECURITY.md",
+    "icon.png"
+  ],
   "bin": {
     "evp-public-data-mcp": "./server.js"
   },

@@ -4,113 +4,117 @@
 
 [![EVP Public Data MCP server](https://glama.ai/mcp/servers/intius/evp-public-data-mcp/badges/score.svg)](https://glama.ai/mcp/servers/intius/evp-public-data-mcp)
 
-Eleven focused MCP tools connect AI assistants to ten live public-data extractors plus a discovery catalog. They cover marketplace intelligence, federal grants, public spending, clinical trials, SEC filings, podcast charts, and game metadata.
+Thirty-one focused MCP tools connect AI assistants to **30 live public-data extractors** plus a discovery catalog (`list_public_data_extractors`). They cover government grants and tenders, federal spending, clinical trials, SEC EDGAR filings, UK/French/US registries, startup & marketplace ecosystems, prediction markets, tech jobs, and European/South African property & classifieds.
 
-Every extraction tool returns structured JSON through a pay-per-result Apify Actor. New Apify accounts include $5 of free monthly usage credit, so small evaluation calls can cost nothing. This server adds an extra safety layer: every call defaults to 10 records and is capped at 25 records.
+Every extraction tool returns structured JSON through a pay-per-result Apify Actor. New Apify accounts include **$5/month of free usage credit**, so evaluation calls can cost nothing. This server adds a safety layer: every call defaults to **10 records** and is hard-capped at **25 records**.
 
 ## Verified distribution
 
-- Official MCP Registry name: `io.github.intius/evp-public-data-mcp`
+- Official MCP Registry name: `io.github.intius/evp-public-data-mcp` (`v0.2.0`)
 - Registry verification: https://registry.modelcontextprotocol.io/v0/servers?search=evp-public-data-mcp
-- One-click MCPB desktop extension release: https://github.com/intius/evp-public-data-mcp/releases/tag/v0.1.1
-- MCPB SHA-256: `71f918a26a18c9c4bcfead69a2db7ace20bfcba443e19692c808bbdfe89a0dde`
+- One-click MCPB desktop extension release: https://github.com/intius/evp-public-data-mcp/releases/tag/v0.2.0
+- MCPB SHA-256: `a0ece5e9eba4ffdc50ae155c16e4e27da77dc3cab93401bbeb762ecdfc3d2737`
+- Docker image (GHCR): `ghcr.io/intius/evp-public-data-mcp:0.2.0`
 - MCPLayer listing: https://mcplayer.ai/servers/io-github-intius-evp-public-data-mcp
 
-The server exposes small, task-specific tools instead of one generic scraping endpoint. Every tool calls a public Apify Actor, returns clean JSON, and caps results at 25 records per call to reduce accidental spend.
+## Available tools (31 total)
 
-## Available tools
-
+### Government, Healthcare & Company Registries
 | Tool | Data source | Example use |
 |---|---|---|
-| `wordpress_plugin_directory` | WordPress Plugin Directory | Find competing SEO plugins and their authors |
-| `zapier_app_directory` | Zapier App Directory | Research SaaS integration ecosystems |
-| `atlassian_marketplace` | Atlassian Marketplace | Compare vendors and app categories |
-| `vscode_marketplace` | VS Code Marketplace | Track developer-tool competitors |
-| `apple_podcasts_charts` | Apple Podcasts | Monitor podcast charts and feed URLs |
-| `steam_game_intel` | Steam | Collect chart, review, and player metadata |
 | `grants_gov` | Grants.gov | Find newly posted federal grant opportunities |
-| `usaspending` | USAspending | Research federal awards, recipients, and agencies |
-| `clinicaltrials_gov` | ClinicalTrials.gov | Find recruiting trials by condition and country |
-| `sec_edgar_filings` | SEC EDGAR | Retrieve company filings by ticker and form type |
-| `list_public_data_extractors` | Tool catalog | Discover available extractors and documentation |
+| `usaspending` | USAspending | Research federal contracts, grants & recipients |
+| `uk_public_tenders` | UK Find a Tender (OCDS) | Track UK public procurement tenders & awards |
+| `clinicaltrials_gov` | ClinicalTrials.gov | Search recruiting clinical trials by condition & phase |
+| `sec_edgar_filings` | SEC EDGAR | Retrieve 10-K, 10-Q, 8-K, Form D & 13F filings |
+| `companies_house_uk` | UK Companies House | Look up UK corporate status, addresses & SIC codes |
+| `fr_entreprises` | French SIRENE (`api.gouv.fr`) | Search French companies, NAF codes & directors |
+| `npi_registry` | US CMS NPPES | Look up US healthcare providers, NPIs & state licenses |
 
+### Startups, SaaS & Developer Ecosystems
+| Tool | Data source | Example use |
+|---|---|---|
+| `yc_companies` | Y Combinator | Search YC batches, founders, public contacts & hiring |
+| `shopify_app_store_leads` | Shopify App Store | Find Shopify apps, developer names & support contacts |
+| `wordpress_plugin_directory` | WordPress.org Plugins | Compare plugin installs, versions & authors |
+| `zapier_app_directory` | Zapier Apps | Map SaaS integrations & categories |
+| `atlassian_marketplace` | Atlassian Marketplace | Compare Jira/Confluence apps, installs & hosting |
+| `vscode_marketplace` | VS Code Marketplace | Track extension installs, ratings & publishers |
+| `product_hunt_launches_leads` | Product Hunt | Pull recent launches, makers & domains |
+| `substack_publications_leads` | Substack | Research publications, authors & sponsorship signals |
+| `apple_podcasts_charts` | Apple Podcasts | Monitor charts & parse public RSS feed URLs |
+| `steam_game_intel` | Steam + SteamSpy | Pull owner estimates, player counts & reviews |
+| `prediction_markets_intel` | Polymarket & Kalshi | Monitor live market probabilities, volume & spreads |
+
+### Jobs, Property & Classifieds
+| Tool | Data source | Example use |
+|---|---|---|
+| `ats_jobs_aggregator` | Greenhouse, Ashby, Lever | Aggregate live tech jobs across 400+ ATS boards |
+| `remoteok_jobs` | RemoteOK | Search remote tech roles, tags & salary ranges |
+| `hn_whoishiring` | Hacker News Who is Hiring | Search structured startup hiring posts & remote roles |
+| `arbeitnow_jobs` | Arbeitnow | Find EU/remote roles with visa sponsorship flags |
+| `olx_pl` | OLX.pl | Extract Polish classifieds prices & locations |
+| `otodom_pl` | Otodom.pl | Search Polish residential/commercial property listings |
+| `subito_it` | Subito.it | Search Italian marketplace & vehicle/property ads |
+| `willhaben_at` | Willhaben.at | Search Austrian property, auto & classifieds listings |
+| `blocket_se` | Blocket.se | Search Swedish classifieds & vehicle listings |
+| `onthemarket_uk` | OnTheMarket | Search UK homes for sale & rent |
+| `property24_za` | Property24 | Search South African property sale & rental ads |
+| `list_public_data_extractors` | Catalog | Discover all 30 extractors & documentation URLs |
 
 ## Hosted streamable HTTP endpoint
 
-The fastest hosted option is the curated Apify MCP endpoint. It exposes the ten published Actor tools plus Apify run and dataset helper tools:
+The hosted Apify MCP endpoint exposes all **30** `evpp/*` Actor tools plus Apify run and dataset helpers:
 
 ```text
-https://mcp.apify.com/?tools=evpp/wordpress-plugin-directory,evpp/zapier-app-directory,evpp/atlassian-marketplace,evpp/vscode-marketplace,evpp/apple-podcasts-charts,evpp/steam-game-intel,evpp/grants-gov,evpp/usaspending,evpp/clinicaltrials-gov,evpp/sec-edgar-filings
+https://mcp.apify.com/?tools=evpp/wordpress-plugin-directory,evpp/zapier-app-directory,evpp/atlassian-marketplace,evpp/vscode-marketplace,evpp/apple-podcasts-charts,evpp/steam-game-intel,evpp/grants-gov,evpp/usaspending,evpp/clinicaltrials-gov,evpp/sec-edgar-filings,evpp/yc-companies,evpp/ats-jobs-aggregator,evpp/prediction-markets-intel,evpp/shopify-app-store-leads,evpp/substack-publications-leads,evpp/companies-house-uk,evpp/product-hunt-launches-leads,evpp/olx-pl,evpp/remoteok-jobs,evpp/uk-public-tenders,evpp/subito-it,evpp/hn-whoishiring,evpp/otodom-pl,evpp/willhaben-at,evpp/fr-entreprises,evpp/npi-registry,evpp/onthemarket-uk,evpp/arbeitnow-jobs,evpp/blocket-se,evpp/property24-za
 ```
 
-Use Apify OAuth when the client supports it, or send this authorization header:
+Use Apify OAuth when the client supports it, or send:
 
 ```text
 Authorization: Bearer YOUR_APIFY_TOKEN
 ```
 
-The hosted endpoint is useful when you want the Actors without running a local server. Use the local MCPB or stdio server below when you want the fixed 25-record response cap and the focused catalog tool.
-
-## Requirements
-
-- Node.js 18 or newer
-- An Apify account and API token
-
-The underlying Actors are pay-per-event. Start with small `maxItems` values. This server caps every call at 25 items.
-
 ## Install and run
 
-### Install the Claude Desktop extension
+### 1. Claude Desktop Extension (`.mcpb`)
 
-Download `evp-public-data-mcp.mcpb` from the [0.1.1 release](https://github.com/intius/evp-public-data-mcp/releases/tag/v0.1.1), open it with Claude Desktop, click Install, and enter your Apify API token when prompted. Claude Desktop includes the Node.js runtime needed by the extension.
+Download `evp-public-data-mcp.mcpb` from the [v0.2.0 release](https://github.com/intius/evp-public-data-mcp/releases/tag/v0.2.0), open it with Claude Desktop, click **Install**, and enter your Apify API token.
 
-Before installing, you can verify the file hash:
+Verify file SHA-256:
 
 ```text
-71f918a26a18c9c4bcfead69a2db7ace20bfcba443e19692c808bbdfe89a0dde
+a0ece5e9eba4ffdc50ae155c16e4e27da77dc3cab93401bbeb762ecdfc3d2737
 ```
 
-### Run directly from GitHub
+### 2. Run directly from GitHub (`npx`)
 
 ```bash
-APIFY_TOKEN=your_token npx -y github:intius/evp-public-data-mcp#v0.1.1
+APIFY_TOKEN=your_token npx -y github:intius/evp-public-data-mcp#v0.2.0
 ```
 
-On Windows PowerShell, set the token first:
+PowerShell:
 
 ```powershell
 $env:APIFY_TOKEN="your_token"
-npx -y github:intius/evp-public-data-mcp#v0.1.1
+npx -y github:intius/evp-public-data-mcp#v0.2.0
 ```
 
-### Install from source
+### 3. Run with Docker (GHCR)
 
 ```bash
-git clone https://github.com/intius/evp-public-data-mcp.git
-cd evp-public-data-mcp
-npm install
-APIFY_TOKEN=your_token npm start
+docker run --rm -i -e APIFY_TOKEN=your_token ghcr.io/intius/evp-public-data-mcp:0.2.0
 ```
 
-### Run with Docker
-
-```bash
-docker build -t evp-public-data-mcp .
-docker run --rm -i -e APIFY_TOKEN=your_token evp-public-data-mcp
-```
-
-The server starts without a token so MCP clients can list tool definitions. The token is required only when a data extraction tool is called.
-
-## MCP client configuration
-
-### Claude Desktop or compatible stdio clients
+### 4. MCP client JSON (`Claude Desktop`, `Cursor`, `VS Code`, `Windsurf`)
 
 ```json
 {
   "mcpServers": {
     "evp-public-data": {
       "command": "npx",
-      "args": ["-y", "github:intius/evp-public-data-mcp#v0.1.1"],
+      "args": ["-y", "github:intius/evp-public-data-mcp#v0.2.0"],
       "env": {
         "APIFY_TOKEN": "your_token"
       }
@@ -119,25 +123,14 @@ The server starts without a token so MCP clients can list tool definitions. The 
 }
 ```
 
-Restart the MCP client after editing the configuration.
-
-## Example prompts
-
-- `Find 10 newly posted infrastructure grants and summarize deadlines, agencies, and award ceilings.`
-- `Search ClinicalTrials.gov for recruiting lung cancer trials in the United States.`
-- `Get recent Apple 10-K, 10-Q, and 8-K filings and list the filing dates.`
-- `Find WordPress SEO plugins and identify the developers behind the highest-rated results.`
-
 ## Cost controls
 
-- Each tool defaults to 10 items.
-- Each call is capped at 25 items.
-- Detailed enrichment is optional where the underlying Actor supports it.
-- The server does not run scraping jobs in the background. It only runs when your MCP client calls a tool.
+- Each tool defaults to 10 items and hard-caps calls at 25 items.
+- Runs only execute synchronously when a tool is explicitly called.
 
 ## Documentation and source data
 
-Human-readable documentation, sample rows, input references, Python examples, JavaScript examples, and n8n kits are available at:
+Full per-Actor schemas, sample CSVs, Python/Node snippets, and n8n workflow templates:
 
 https://intius.github.io/evp-labs-data-extractors/
 
@@ -150,4 +143,3 @@ https://intius.github.io/evp-labs-data-extractors/
 ## License
 
 MIT
-

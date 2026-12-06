@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.intius/evp-public-data-mcp",
   "title": "EVP Public Data MCP",
-  "description": "Public data tools for marketplaces, government data, filings, trials, podcasts, and games.",
-  "version": "0.1.1",
+  "description": "30 public-data extraction tools for grants, awards, filings, registries, jobs, leads & markets.",
+  "version": "0.2.0",
   "websiteUrl": "https://intius.github.io/evp-labs-data-extractors/mcp/",
   "repository": {
     "url": "https://github.com/intius/evp-public-data-mcp",
@@ -22,9 +22,26 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/intius/evp-public-data-mcp/releases/download/v0.1.1/evp-public-data-mcp.mcpb",
-      "version": "0.1.1",
-      "fileSha256": "71f918a26a18c9c4bcfead69a2db7ace20bfcba443e19692c808bbdfe89a0dde",
+      "identifier": "https://github.com/intius/evp-public-data-mcp/releases/download/v0.2.0/evp-public-data-mcp.mcpb",
+      "version": "0.2.0",
+      "fileSha256": "a0ece5e9eba4ffdc50ae155c16e4e27da77dc3cab93401bbeb762ecdfc3d2737",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Apify API token used to run the underlying public data extractors",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string",
+          "placeholder": "apify_api_..."
+        }
+      ]
+    },
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/intius/evp-public-data-mcp:0.2.0",
       "transport": {
         "type": "stdio"
       },
@@ -43,7 +60,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.apify.com/?tools=evpp/wordpress-plugin-directory,evpp/zapier-app-directory,evpp/atlassian-marketplace,evpp/vscode-marketplace,evpp/apple-podcasts-charts,evpp/steam-game-intel,evpp/grants-gov,evpp/usaspending,evpp/clinicaltrials-gov,evpp/sec-edgar-filings",
+      "url": "https://mcp.apify.com/?tools=evpp/wordpress-plugin-directory,evpp/zapier-app-directory,evpp/atlassian-marketplace,evpp/vscode-marketplace,evpp/apple-podcasts-charts,evpp/steam-game-intel,evpp/grants-gov,evpp/usaspending,evpp/clinicaltrials-gov,evpp/sec-edgar-filings,evpp/yc-companies,evpp/ats-jobs-aggregator,evpp/prediction-markets-intel,evpp/shopify-app-store-leads,evpp/substack-publications-leads,evpp/companies-house-uk,evpp/product-hunt-launches-leads,evpp/olx-pl,evpp/remoteok-jobs,evpp/uk-public-tenders,evpp/subito-it,evpp/hn-whoishiring,evpp/otodom-pl,evpp/willhaben-at,evpp/fr-entreprises,evpp/npi-registry,evpp/onthemarket-uk,evpp/arbeitnow-jobs,evpp/blocket-se,evpp/property24-za",
       "headers": [
         {
           "name": "Authorization",
